@@ -1,0 +1,18 @@
+[Unit]
+Description=Yuketang auto check-in (Rain Classroom, source=91)
+Documentation=https://github.com/Marshall-Jimmy/yuketang-auto-checkin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/yuketang-auto-checkin
+ExecStart=/usr/bin/python3 -m ykt_checkin -c /opt/yuketang-auto-checkin/config.json run
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+# 把 sessionid 放进环境变量更安全：config.json 里写 "sessionid": "env:YKT_SESSIONID"
+# EnvironmentFile=/etc/ykt-checkin.env
+
+[Install]
+WantedBy=multi-user.target
