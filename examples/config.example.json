@@ -1,0 +1,20 @@
+{
+  "state_file": "state.json",
+  "log_level": "INFO",
+  "notify": {
+    "url": ""
+  },
+  "accounts": [
+    {
+      "name": "main",
+      "sessionid": "PASTE_YOUR_SESSIONID_HERE",
+      "domain": "www.yuketang.cn",
+      "source": 91,
+      "join_if_not_in": true,
+      "checkin_delay": 10,
+      "poll_interval": 20,
+      "include_courses": [],
+      "exclude_courses": []
+    }
+  ]
+}
